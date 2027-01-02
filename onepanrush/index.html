@@ -8,14 +8,14 @@
 <body>
   <main>
     <h1>One-Pan Rush Privacy Policy</h1>
-    <p>Effective date: 13 November 2026</p>
-    <p>This policy explains how the mobile game <strong>One-Pan Rush</strong> (Android package <code>com.vsgamerz.onepanrush</code>) handles information. One-Pan Rush is a free cooking game made by <strong>VS Gamerz</strong>, an individual developer in India. It is not made by a company. In this policy, "we" and "the developer" mean VS Gamerz.</p>
+    <p>Effective date: 2 January 2027</p>
+    <p>This policy explains how the mobile game <strong>One-Pan Rush</strong> (Android package <code>com.vsgamerz.onepanrush</code>) handles information. One-Pan Rush is a free cooking game made by <strong>VS Gamerz</strong>, an individual developer in India. It is not made by a company. In this policy, "we" and "the developer" mean VS Gamerz. This page describes version 1.0.1, the build that gates Firebase Analytics on consent.</p>
     <h2>Summary</h2>
     <ul>
       <li>We do not ask you for a name, email address, phone number or an account. There is no sign-in.</li>
       <li>Your progress and settings are saved only on your device.</li>
       <li>The game uses <strong>Google AdMob</strong> to show ads (a full-screen ad after some wins, and an optional rewarded ad you can choose to watch). Where the law requires it, Google's consent form is shown before any ad is requested.</li>
-      <li>The game includes <strong>Google Firebase Analytics</strong> and <strong>Firebase Crashlytics</strong> so we can understand how the game is played and fix crashes. Those tools stay off until a Firebase configuration file is present in the build and, where consent is required, until you allow analytics storage.</li>
+      <li>The game includes <strong>Google Firebase Analytics</strong> and <strong>Firebase Crashlytics</strong> so we can understand how the game is played and fix crashes. Google processes Firebase data for us as a service provider. Analytics collection starts off. It turns on only when consent is not required, or consent is obtained and analytics storage is granted. It stays off after a decline or a consent error. Crashlytics is not gated on that choice.</li>
       <li>We do not sell your personal data.</li>
     </ul>
     <h2>Information stored on your device</h2>
@@ -37,23 +37,40 @@
       <li>an optional <strong>rewarded ad</strong> on a lost service from Service 4, labelled Calm retry, which you choose to watch. Retry without an ad is always available.</li>
     </ul>
     <p>There are no banner ads during play, and no ads that open when you launch the app.</p>
-    <p>To show and measure ads and to prevent fraud, AdMob may collect your device's advertising ID, IP address (which can be used to estimate your general location), ad interactions, and device and app information. Google acts as an independent controller of that advertising data.</p>
-    <p><strong>Consent:</strong> where required by law (for example in the EEA, the UK and Switzerland), Google's UMP consent form is shown after the splash screen and before any ad is requested. Ads are not loaded until that step allows them. You can choose personalised ads, non-personalised ads, or to refuse ads, according to the options Google shows in the form.</p>
-    <p>To change your choice later, open the game's <strong>Settings</strong> and, if it is shown, tap <strong>Privacy choices</strong>. That row appears only when Google's UMP says a privacy-options form is required; it then opens Google's form again. You can also reset or delete your advertising ID, or opt out of ad personalisation, in your device settings (Settings → Google → Ads, or Settings → Privacy → Ads), or clear the game's storage and go through the consent form again.</p>
+    <p>To show and measure ads and to prevent fraud, the Google Mobile Ads SDK collects and shares, according to Google's Play data disclosure: your device's IP address (which may be used to estimate approximate location), your advertising ID and app set ID, app interactions, and diagnostic information. Google acts as an independent controller of that advertising data.</p>
+    <p><strong>Consent:</strong> where required by law (for example in the EEA, the UK and Switzerland), Google's UMP consent form is shown after the splash screen and before any ad is requested. Ads are not loaded until that step allows them. The consent request sets the under-age-of-consent tag to false. The game does not tag ad requests as child-directed.</p>
+    <p>To change your choice later, open the game's <strong>Settings</strong> and, if it is shown, tap <strong>Privacy choices</strong>. That row appears only when Google's UMP says a privacy-options form is required; it then opens Google's form again. Changing that choice also re-runs the analytics decision. You can also reset or delete your advertising ID, or opt out of ad personalisation, in your device settings (Settings → Google → Ads, or Settings → Privacy → Ads), or clear the game's storage and go through the consent form again.</p>
     <p>How Google uses this information: <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use our services</a>. Google's privacy policy: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
     <h3>Firebase Analytics and Crashlytics (Google)</h3>
-    <p>The game includes Firebase Analytics (Google Analytics for Firebase) and Firebase Crashlytics. Google processes this data for us as a service provider.</p>
-    <p>Analytics may include: custom events about play (for example starting or finishing a service, tutorial steps, settings changes, and whether an ad was shown or skipped), automatic events such as first open and session start, device and app information (device model, OS version, app version, language, and a country or region estimated from IP address), an app-instance identifier, and, when present, the advertising ID. Event parameters do not include your name, email address, or a device identifier we typed in ourselves. We do not set a user ID.</p>
-    <p>Crashlytics may include crash logs, device and app information, and short diagnostic keys such as the current service, screen name, tutorial step and ad state. It can also record non-fatal errors (for example a failed save or a failed ad load, with ad unit IDs removed from the message).</p>
-    <p>Collection defaults to off. Analytics collection is turned on only after consent is obtained or is not required, and only when analytics storage is granted. If a Firebase configuration file is not present in the build, Analytics and Crashlytics stay uninitialised and do not send data.</p>
+    <p>The game includes Firebase Analytics (Google Analytics for Firebase) and Firebase Crashlytics. Google processes this data for us as a service provider. If a Firebase configuration file is not present in the build, Analytics and Crashlytics stay uninitialised and do not send data.</p>
+    <p>When collection is on, Analytics may include custom events about play: tutorial begin, step and complete; intro card views; service start and end; order sequence; stars records; service unlocks; service list views; settings changes; leaving the app mid-service; interstitial eligibility, show, skip and fail; ad load failures; Calm retry offer, start, reward and abort; the consent result; and, in version 1.0.1, review-prompt and More-games card events. Automatic events such as first open and session start may also be recorded. Analytics may also receive device and app information (device model, OS version, app version, language, and a country or region estimated from IP address), an app-instance identifier, and, when present, the advertising ID. The game sets Analytics user properties for the highest unlocked service, whether the tutorial is done, and the consent state. Event parameters do not include your name or email address. We do not set a user ID.</p>
+    <p>Crashlytics may include crash logs, device and app information, and custom keys for the current service, screen name, tutorial step and ad state. It can also record non-fatal errors, such as a failed save or a failed ad load. Ad unit IDs are removed from those messages. Crashlytics is not turned off when analytics collection is off.</p>
+    <p>Collection defaults to off in debug and release builds. Analytics collection turns on only when UMP reports that consent is not required, or that consent was obtained and analytics storage is granted. A decline, a UMP error, a timeout, or UMP being unavailable leaves collection off. Custom events are not sent while collection is off, and they are not queued for later.</p>
     <p>Firebase privacy information: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>.</p>
+    <h2>Data types</h2>
+    <p>The Google Play Data safety form for this app lists these types. Purposes below are the purposes shown on that form.</p>
+    <h3>Collected</h3>
+    <ul>
+      <li><strong>Approximate location</strong> — Analytics; Advertising or marketing; Fraud prevention, security, and compliance</li>
+      <li><strong>Crash logs</strong> — App functionality; Analytics</li>
+      <li><strong>Diagnostics</strong> — App functionality; Analytics; Advertising or marketing; Fraud prevention, security, and compliance</li>
+      <li><strong>App interactions</strong> — Analytics; Advertising or marketing; Fraud prevention, security, and compliance</li>
+      <li><strong>Device or other IDs</strong> — Analytics; Advertising or marketing; Fraud prevention, security, and compliance</li>
+    </ul>
+    <h3>Shared</h3>
+    <ul>
+      <li><strong>Approximate location</strong> — Analytics; Advertising or marketing; Fraud prevention, security, and compliance</li>
+      <li><strong>Diagnostics</strong> — App functionality; Analytics; Advertising or marketing; Fraud prevention, security, and compliance</li>
+      <li><strong>App interactions</strong> — Analytics; Advertising or marketing; Fraud prevention, security, and compliance</li>
+      <li><strong>Device or other IDs</strong> — Analytics; Advertising or marketing; Fraud prevention, security, and compliance</li>
+    </ul>
+    <p>Crash logs are listed as collected. They are not listed as shared. Data is encrypted in transit. You can request that data be deleted.</p>
     <h2>What we collect ourselves</h2>
     <p>We do not run our own servers for this game, and we do not collect personal data from you directly in the app. If you email us, we will see the address and the content of your message so we can reply.</p>
     <h2>Permissions</h2>
     <ul>
-      <li><strong>Internet</strong> and <strong>network state</strong>: to load ads and, when it is initialised, to send analytics and crash reports. Play itself does not need a network connection.</li>
-      <li><strong>Advertising ID</strong>: used by AdMob for advertising, and by Firebase Analytics for analytics when collection is on.</li>
-      <li><strong>Wake lock</strong>: added by the ads libraries, not used by our own code to run a background service.</li>
+      <li><strong>Internet</strong> and <strong>network state</strong>: to load ads and, when Firebase is initialised, to send analytics and crash reports. Play itself does not need a network connection.</li>
+      <li><strong>Advertising ID</strong>: added by the ads and analytics libraries. Used by AdMob for advertising, and by Firebase Analytics when collection is on.</li>
     </ul>
     <p>The game does not use your contacts, precise location, microphone, camera, or photos.</p>
     <h2>Your choices and deleting your data</h2>
